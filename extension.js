@@ -43,6 +43,7 @@ const FLAG_BY_LAYOUT = {
     vn: '🇻🇳',
     eg: '🇪🇬',
     ae: '🇦🇪',
+    'tb:vi:telex': '🇻🇳',
 };
 
 // Fallback when layout id differs from menu short code (en, ja, ar, …)
@@ -69,7 +70,7 @@ function flagForSource(source) {
     if (!source || source.type === 'external')
         return '';
 
-    const layout = (source.xkbId ?? source.id ?? '').split('+')[0];
+    const layout = (source.id ?? source.xkbId ?? '').split('+')[0];
     if (FLAG_BY_LAYOUT[layout])
         return FLAG_BY_LAYOUT[layout];
 
